@@ -434,3 +434,4 @@ No real financial transactions or government integrations are performed.
 ---
 
 **Developed with Python, Django and Bootstrap.**
+![alt text](image.png)
