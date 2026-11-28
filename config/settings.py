@@ -19,15 +19,36 @@ DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in (
     'true', '1', 'yes'
 )
 
-ALLOWED_HOSTS = [
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+
+# Automatically allow the Render service hostname
+RENDER_HOST = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+
+if RENDER_HOST:
+    ALLOWED_HOSTS.append(RENDER_HOST)
+
+# Also allow manually configured hosts
+ALLOWED_HOSTS.extend([
     host.strip()
     for host in os.environ.get(
-        'DJANGO_ALLOWED_HOSTS',
-        '127.0.0.1,localhost'
+        'DJANGO_ALLOWED_HOSTS', ''
     ).split(',')
     if host.strip()
+])
+
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        'CSRF_TRUSTED_ORIGINS', ''
+    ).split(',')
+    if origin.strip()
 ]
 
+if RENDER_HOST:
+    CSRF_TRUSTED_ORIGINS.append(
+        f'https://{RENDER_HOST}'
+    )
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
